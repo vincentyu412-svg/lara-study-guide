@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epigenetics Study Guide — Crash Course</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card-bg: #1a1d27;
+    --accent1: #7c5cfc;
+    --accent2: #22d3ee;
+    --accent3: #f472b6;
+    --accent4: #facc15;
+    --accent5: #34d399;
+    --accent6: #fb923c;
+    --accent7: #a78bfa;
+    --accent8: #f87171;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --border: #2d3348;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  h1 {
+    text-align: center;
+    font-size: 2.2em;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    font-size: 1.1em;
+  }
+  /* Navigation */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 30px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 12px 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav a {
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85em;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .nav a:hover { transform: translateY(-2px); filter: brightness(1.2); }
+  .nav a:nth-child(1) { background: var(--accent1)20; color: var(--accent1); border: 1px solid var(--accent1)40; }
+  .nav a:nth-child(2) { background: var(--accent2)20; color: var(--accent2); border: 1px solid var(--accent2)40; }
+  .nav a:nth-child(3) { background: var(--accent3)20; color: var(--accent3); border: 1px solid var(--accent3)40; }
+  .nav a:nth-child(4) { background: var(--accent4)20; color: var(--accent4); border: 1px solid var(--accent4)40; }
+  .nav a:nth-child(5) { background: var(--accent5)20; color: var(--accent5); border: 1px solid var(--accent5)40; }
+  .nav a:nth-child(6) { background: var(--accent6)20; color: var(--accent6); border: 1px solid var(--accent6)40; }
+  .nav a:nth-child(7) { background: var(--accent7)20; color: var(--accent7); border: 1px solid var(--accent7)40; }
+  .nav a:nth-child(8) { background: var(--accent8)20; color: var(--accent8); border: 1px solid var(--accent8)40; }
+  .nav a:nth-child(9) { background: #ffffff15; color: #fff; border: 1px solid #ffffff30; }
+
+  /* Topic sections */
+  .topic {
+    margin-bottom: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .topic-header {
+    padding: 18px 24px;
+    font-size: 1.4em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .topic-header .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .topic-body { padding: 20px 24px; background: var(--card-bg); }
+
+  /* Color coding per topic */
+  #t1 .topic-header { background: linear-gradient(135deg, var(--accent1), #5b3fd9); }
+  #t1 .num { background: #fff3; }
+  #t2 .topic-header { background: linear-gradient(135deg, var(--accent2), #0891b2); }
+  #t2 .num { background: #fff3; }
+  #t3 .topic-header { background: linear-gradient(135deg, var(--accent3), #db2777); }
+  #t3 .num { background: #fff3; }
+  #t4 .topic-header { background: linear-gradient(135deg, var(--accent4), #ca8a04); }
+  #t4 .num { background: #0003; color: #fff; }
+  #t5 .topic-header { background: linear-gradient(135deg, var(--accent5), #059669); }
+  #t5 .num { background: #fff3; }
+  #t6 .topic-header { background: linear-gradient(135deg, var(--accent6), #ea580c); }
+  #t6 .num { background: #fff3; }
+  #t7 .topic-header { background: linear-gradient(135deg, var(--accent7), #7c3aed); }
+  #t7 .num { background: #fff3; }
+  #t8 .topic-header { background: linear-gradient(135deg, var(--accent8), #dc2626); }
+  #t8 .num { background: #fff3; }
+
+  /* Key points */
+  .key-point {
+    background: #ffffff08;
+    border-left: 3px solid var(--accent1);
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .mnemonic {
+    background: linear-gradient(135deg, #7c5cfc15, #22d3ee15);
+    border: 1px dashed var(--accent2);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin: 14px 0;
+  }
+  .mnemonic-label {
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  /* Diagrams */
+  .diagram {
+    background: #0d0f15;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .diagram svg { max-width: 100%; height: auto; }
+  .diagram-label {
+    font-size: 0.8em;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+  }
+  th {
+    background: #ffffff10;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #ffffff08;
+    font-size: 0.95em;
+  }
+  tr:hover td { background: #ffffff05; }
+
+  /* Flashcards */
+  .flashcard-section {
+    margin: 30px 0;
+  }
+  .flashcard-section h2 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, var(--accent4), var(--accent6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .fc-instructions {
+    text-align: center;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    font-size: 0.9em;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .fc {
+    perspective: 1000px;
+    height: 200px;
+    cursor: pointer;
+  }
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .fc.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.95em;
+  }
+  .fc-front {
+    background: linear-gradient(135deg, #1e2235, #252a40);
+    border: 1px solid var(--accent1)40;
+    font-weight: 600;
+  }
+  .fc-front::before {
+    content: "Q";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 0.7em;
+    background: var(--accent1);
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+  .fc-back {
+    background: linear-gradient(135deg, #1a2e20, #1e3528);
+    border: 1px solid var(--accent5)40;
+    transform: rotateY(180deg);
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+  .fc-back::before {
+    content: "A";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 0.7em;
+    background: var(--accent5);
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+
+  /* Quick reference */
+  .quick-ref {
+    background: linear-gradient(135deg, #1a1530, #1e1535);
+    border: 1px solid var(--accent7)30;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 30px 0;
+  }
+  .quick-ref h3 {
+    color: var(--accent7);
+    margin-bottom: 12px;
+    font-size: 1.1em;
+  }
+
+  /* Clinical pearl */
+  .clinical {
+    background: #2d1a1a;
+    border-left: 3px solid var(--accent8);
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .clinical-tag {
+    font-size: 0.7em;
+    background: var(--accent8);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+
+  /* Bullet points */
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  strong { color: #fff; }
+  em { color: var(--accent2); font-style: italic; }
+
+  .highlight { 
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+  .hl-rep { background: #7f1d1d; color: #fecaca; }
+  .hl-act { background: #14532d; color: #bbf7d0; }
+  .hl-key { background: #1e1b4b; color: #c4b5fd; }
+
+  /* Comparison */
+  .vs-box {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0;
+  }
+  .vs-item {
+    background: #ffffff08;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .vs-divider {
+    font-size: 1.2em;
+    font-weight: 800;
+    color: var(--text-dim);
+  }
+
+  /* Flow arrow diagram */
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .flow-step {
+    background: #ffffff10;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-align: center;
+    min-width: 100px;
+  }
+  .flow-arrow {
+    font-size: 1.4em;
+    color: var(--accent2);
+  }
+
+  /* Timer */
+  .timer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 200;
+  }
+  .timer-bar button {
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85em;
+  }
+  #startBtn { background: var(--accent5); color: #000; }
+  #resetBtn { background: #ffffff20; color: var(--text); }
+  #timerDisplay {
+    font-family: 'Courier New', monospace;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--accent4);
+    min-width: 80px;
+    text-align: center;
+  }
+  .score-display {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .fc-grid { grid-template-columns: 1fr; }
+    .vs-box { grid-template-columns: 1fr; }
+    .vs-divider { transform: rotate(90deg); }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .nav a { font-size: 0.75em; padding: 4px 10px; }
+  }
+  /* Print friendly */
+  @media print {
+    body { background: #fff; color: #000; }
+    .timer-bar { display: none; }
+    .nav { display: none; }
+    .fc-back { transform: none !important; backface-visibility: visible !important; }
+    .fc { height: auto; }
+    .fc-inner { transform: none !important; }
+    .fc-front, .fc-back { position: relative; }
+  }
+  .pad-bottom { height: 60px; }
+</style>
+</head>
+<body>
+
+<h1>⚡ Epigenetics Crash Course</h1>
+<p class="subtitle">8 Topics · Flashcards · Diagrams · Memory Tricks — You've got this!</p>
+
+<nav class="nav">
+  <a href="#t1">1 Overview</a>
+  <a href="#t2">2 DNA Methyl</a>
+  <a href="#t3">3 Histones</a>
+  <a href="#t4">4 3D Genome</a>
+  <a href="#t5">5 Allelic</a>
+  <a href="#t6">6 Monoallelic</a>
+  <a href="#t7">7 Imprinting</a>
+  <a href="#t8">8 X Inact.</a>
+  <a href="#flashcards">🃏 Flashcards</a>
+</nav>
+
+<!-- ═══════════════ TOPIC 1 ═══════════════ -->
+<section class="topic" id="t1">
+  <div class="topic-header">
+    <span class="num">1</span>
+    Epigenetics: Overview &amp; Definitions
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      <strong>Epigenetics</strong> = Heritable changes in <strong>cellular function or gene expression</strong> transmitted cell-to-cell (or generation-to-generation) via chromatin-based molecular signals — <em>without altering the DNA sequence</em>.
+    </div>
+    <div class="key-point">
+      <strong>Epigenomics</strong> = Genome-wide study of epigenetic patterns (methylome, histone landscapes, nucleosome positioning across cell types).
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick</div>
+      <strong>"Epi = Above"</strong> — Think of it as notes written <em>on top of</em> the DNA without changing the letters. Like sticky notes on a textbook — the book stays the same, but the notes change how you read it!
+    </div>
+
+    <h3 style="margin-top:16px;">Two Key Properties</h3>
+    <div class="vs-box">
+      <div class="vs-item">
+        <div style="font-size:1.4em;">⚡</div>
+        <strong>Dynamic & Transient</strong><br>
+        <span style="font-size:0.85em; color:var(--text-dim);">Rapid response to cell needs</span>
+      </div>
+      <div class="vs-divider">OR</div>
+      <div class="vs-item">
+        <div style="font-size:1.4em;">🔒</div>
+        <strong>Long-lasting</strong><br>
+        <span style="font-size:0.85em; color:var(--text-dim);">Transmitted through cell divisions / generations</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top:16px;">The Big 3 Mechanisms</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:0.2"/>
+            <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:0.05"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f472b6;stop-opacity:0.2"/>
+            <stop offset="100%" style="stop-color:#f472b6;stop-opacity:0.05"/>
+          </linearGradient>
+          <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#facc15;stop-opacity:0.2"/>
+            <stop offset="100%" style="stop-color:#facc15;stop-opacity:0.05"/>
+          </linearGradient>
+        </defs>
+        <!-- Center hub -->
+        <circle cx="350" cy="80" r="45" fill="#7c5cfc30" stroke="#7c5cfc" stroke-width="2"/>
+        <text x="350" y="75" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="700">EPIGENETIC</text>
+        <text x="350" y="92" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="700">MECHANISMS</text>
+        
+        <!-- 1: DNA Methylation -->
+        <line x1="305" y1="70" x2="180" y2="50" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4"/>
+        <rect x="40" y="20" width="180" height="60" rx="12" fill="url(#g1)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="130" y="45" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">DNA Methylation</text>
+        <text x="130" y="63" text-anchor="middle" fill="#94a3b8" font-size="10">→ Repression</text>
+        
+        <!-- 2: Histone Modifications -->
+        <line x1="395" y1="70" x2="520" y2="50" stroke="#f472b6" stroke-width="2" stroke-dasharray="4"/>
+        <rect x="480" y="20" width="200" height="60" rx="12" fill="url(#g2)" stroke="#f472b6" stroke-width="1.5"/>
+        <text x="580" y="45" text-anchor="middle" fill="#f472b6" font-size="13" font-weight="700">Histone Modifications</text>
+        <text x="580" y="63" text-anchor="middle" fill="#94a3b8" font-size="10">→ Activation OR Repression</text>
+        
+        <!-- 3: Histone Variants -->
+        <line x1="350" y1="125" x2="350" y2="140" stroke="#facc15" stroke-width="2" stroke-dasharray="4"/>
+        <rect x="250" y="120" width="200" height="36" rx="10" fill="url(#g3)" stroke="#facc15" stroke-width="1.5"/>
+        <text x="350" y="143" text-anchor="middle" fill="#facc15" font-size="13" font-weight="700">Histone Variants</text>
+      </svg>
+      <div class="diagram-label">Fig: The three major epigenetic mechanisms (Fig. 3-8)</div>
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Mnemonic: "MoMoVa"</div>
+      <strong>M</strong>ethylation (DNA) · <strong>Mo</strong>difications (Histones) · <strong>Va</strong>riants (Histones)<br>
+      <span style="color:var(--text-dim); font-size:0.85em;">Key distinction from genetics: epigenetic marks are <strong>sequence-independent</strong></span>
+    </div>
+
+    <div class="clinical">
+      <span class="clinical-tag">Clinical</span>
+      Environmental/lifestyle factors alter epigenetic marks → disease. <strong>Reversibility = therapeutic opportunity.</strong> Large-scale projects: ENCODE, methylome catalogues.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 2 ═══════════════ -->
+<section class="topic" id="t2">
+  <div class="topic-header">
+    <span class="num">2</span>
+    DNA Methylation
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      Methylation of <strong>cytosine C5</strong> (carbon 5 of the pyrimidine ring) → produces <strong>5-methylcytosine (5-mC)</strong>. Occurs almost exclusively at <strong>CpG dinucleotides</strong>.
+    </div>
+
+    <div class="flow">
+      <div class="flow-step" style="border:1px solid var(--accent2);">Methyl-CpG binding proteins</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border:1px solid var(--accent3);">Recruit chromatin-modifying enzymes</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border:1px solid var(--accent8);">SILENCE transcription</div>
+    </div>
+
+    <h3 style="margin-top:16px;">5-mC vs 5-hmC</h3>
+    <div class="vs-box">
+      <div class="vs-item" style="border: 1px solid var(--accent2)40;">
+        <strong style="color:var(--accent2);">5-mC</strong><br>
+        (methylcytosine)<br>
+        <span style="font-size:0.85em;">Stable mark, inherited through cell division</span><br>
+        <span class="highlight hl-key">~5% of all cytosines</span>
+      </div>
+      <div class="vs-divider">vs</div>
+      <div class="vs-item" style="border: 1px solid var(--accent6)40;">
+        <strong style="color:var(--accent6);">5-hmC</strong><br>
+        (hydroxymethylcytosine)<br>
+        <span style="font-size:0.85em;">Variable; highest in regulatory regions</span><br>
+        <span class="highlight hl-key">0.1–1% of cytosines</span><br>
+        <span style="font-size:0.8em; color:var(--text-dim);">Likely demethylation intermediate</span>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="30" width="120" height="40" rx="10" fill="#22d3ee20" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="70" y="55" text-anchor="middle" fill="#22d3ee" font-size="12" font-weight="700">5-mC</text>
+        <text x="190" y="55" text-anchor="middle" fill="#94a3b8" font-size="12">enzymatic</text>
+        <line x1="130" y1="50" x2="250" y2="50" stroke="#facc15" stroke-width="2" marker-end="url(#arrowY)"/>
+        <rect x="250" y="30" width="120" height="40" rx="10" fill="#fb923c20" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="310" y="55" text-anchor="middle" fill="#fb923c" font-size="12" font-weight="700">5-hmC</text>
+        <line x1="370" y1="50" x2="480" y2="50" stroke="#facc15" stroke-width="2" marker-end="url(#arrowY)"/>
+        <text x="425" y="42" text-anchor="middle" fill="#94a3b8" font-size="10">further steps</text>
+        <rect x="480" y="30" width="110" height="40" rx="10" fill="#34d39920" stroke="#34d399" stroke-width="1.5"/>
+        <text x="535" y="55" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Unmethylated C</text>
+        <text x="300" y="90" text-anchor="middle" fill="#94a3b8" font-size="10">Demethylation pathway (Fig. 3-9)</text>
+        <defs><marker id="arrowY" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#facc15"/></marker></defs>
+      </svg>
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick</div>
+      <strong>"Methylation = Mute"</strong> — Both start with M. Methylate a gene → mute/silence it!<br>
+      <strong>"CpG = C-phosphate-G"</strong> — The p is the phosphodiester bond between C and G.
+    </div>
+
+    <div class="key-point">
+      <strong>Demethylation:</strong> 5-mC → 5-hmC (enzymatic). Extensive demethylation during germ cell development &amp; early embryogenesis (restores totipotency/pluripotency).
+    </div>
+
+    <div class="clinical">
+      <span class="clinical-tag">Clinical</span>
+      Cancer: hypomethylation of large genomic segments OR regional hypermethylation at CpG islands (Ch. 15). Differential methylation at specific loci + sequence variation → modulates genetic risk (e.g., rheumatoid arthritis).
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 3 ═══════════════ -->
+<section class="topic" id="t3">
+  <div class="topic-header">
+    <span class="num">3</span>
+    Histone Modifications &amp; Variants
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      Modifications occur on N-terminal <strong>"tails"</strong> of core histones <strong>H2A, H2B, H3, H4</strong>, extending from the nucleosome core (Fig. 3-8).
+    </div>
+
+    <h3>Key Modification Types</h3>
+    <div class="flow">
+      <div class="flow-step" style="background: var(--accent2)15; border: 1px solid var(--accent2);">Methylation</div>
+      <div class="flow-step" style="background: var(--accent5)15; border: 1px solid var(--accent5);">Acetylation</div>
+      <div class="flow-step" style="background: var(--accent3)15; border: 1px solid var(--accent3);">Phosphorylation</div>
+    </div>
+
+    <h3 style="margin-top:16px;">Must-Know Marks</h3>
+    <table>
+      <tr><th>Mark</th><th>Example</th><th>Effect</th></tr>
+      <tr>
+        <td><strong>H3K9 methylation</strong></td>
+        <td>H3K9me</td>
+        <td><span class="highlight hl-rep">Repressive — silent chromatin</span></td>
+      </tr>
+      <tr>
+        <td><strong>H3K27 acetylation</strong></td>
+        <td>H3K27ac</td>
+        <td><span class="highlight hl-act">Activating — open regulatory regions</span></td>
+      </tr>
+    </table>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick</div>
+      <strong>"K9 silences like a K-9 police dog guarding the gene"</strong> — H3K9me = repressive!<br>
+      <strong>"Acetylation = Activation"</strong> — Both start with "A"! H3K27<em>ac</em> = <em>ac</em>tive.
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Nucleosome -->
+        <circle cx="250" cy="110" r="50" fill="#7c5cfc20" stroke="#7c5cfc" stroke-width="2"/>
+        <text x="250" y="105" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">NUCLEOSOME</text>
+        <text x="250" y="120" text-anchor="middle" fill="#94a3b8" font-size="9">H2A H2B H3 H4</text>
+        <!-- DNA wrapping -->
+        <path d="M160,90 Q200,50 250,60 Q300,70 340,90" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6"/>
+        <path d="M160,130 Q200,170 250,160 Q300,150 340,130" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6"/>
+        <text x="250" y="175" text-anchor="middle" fill="#22d3ee" font-size="9">DNA</text>
+        <!-- Tails -->
+        <line x1="220" y1="65" x2="180" y2="25" stroke="#f472b6" stroke-width="2"/>
+        <circle cx="180" cy="25" r="8" fill="#f472b620" stroke="#f472b6" stroke-width="1.5"/>
+        <text x="180" y="28" text-anchor="middle" fill="#f472b6" font-size="8" font-weight="700">Me</text>
+        <text x="180" y="12" text-anchor="middle" fill="#94a3b8" font-size="7">H3K9</text>
+        
+        <line x1="280" y1="65" x2="320" y2="25" stroke="#34d399" stroke-width="2"/>
+        <circle cx="320" cy="25" r="8" fill="#34d39920" stroke="#34d399" stroke-width="1.5"/>
+        <text x="320" y="28" text-anchor="middle" fill="#34d399" font-size="8" font-weight="700">Ac</text>
+        <text x="320" y="12" text-anchor="middle" fill="#94a3b8" font-size="7">H3K27</text>
+        
+        <line x1="250" y1="60" x2="250" y2="20" stroke="#facc15" stroke-width="2"/>
+        <circle cx="250" cy="20" r="8" fill="#facc1520" stroke="#facc15" stroke-width="1.5"/>
+        <text x="250" y="23" text-anchor="middle" fill="#facc15" font-size="8" font-weight="700">P</text>
+        <text x="253" y="10" text-anchor="middle" fill="#94a3b8" font-size="7">Phos</text>
+      </svg>
+      <div class="diagram-label">Histone tails protruding from nucleosome with modifications</div>
+    </div>
+
+    <div class="key-point">
+      ENCODE Project: identified 12 common modifications across ~50 cell types, attributing putative function to <strong>>50% of the genome</strong> — far more than the ~2% that is "coding."
+    </div>
+
+    <h3 style="margin-top:16px;">Histone Variants</h3>
+    <p>Encoded by separate genes; replace core histones to generate specialized chromatin.</p>
+    <table>
+      <tr><th>Variant</th><th>Location</th><th>Function</th></tr>
+      <tr><td><strong>CENP-A</strong></td><td>Centromeres only</td><td>Marks kinetochore location</td></tr>
+      <tr><td><strong>H2A.X</strong></td><td>Sites of DNA damage</td><td>Marks DSBs requiring repair</td></tr>
+    </table>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick</div>
+      <strong>"CENP-A = CENter Piece"</strong> — sits at the center (centromere) of the chromosome.<br>
+      <strong>"H2A.X = X marks the spot"</strong> — X marks the damage!
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 4 ═══════════════ -->
+<section class="topic" id="t4">
+  <div class="topic-header">
+    <span class="num">4</span>
+    Chromatin Architecture &amp; 3D Genome
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      The genome is NOT a linear string — it adopts a <strong>highly ordered 3D arrangement</strong> in the nucleus, guided by epigenetic signals. The 3D landscape predicts the transcriptome of any cell type.
+    </div>
+
+    <h3>Four Levels of Organization</h3>
+    <table>
+      <tr><th>Level</th><th>Feature</th><th>Significance</th></tr>
+      <tr>
+        <td><strong>Chromosome territories</strong></td>
+        <td>Each chromosome occupies a distinct nuclear territory</td>
+        <td>Proximity influences abnormality incidence</td>
+      </tr>
+      <tr>
+        <td><strong>Subchromosomal domains</strong></td>
+        <td>Megabase-sized; GC/AT rich, gene density, replication timing</td>
+        <td>Coordinate gene expression at chromosome level</td>
+      </tr>
+      <tr>
+        <td><strong>Chromatin loops</strong></td>
+        <td>Bring enhancers/locus-control regions to promoters</td>
+        <td>Long-range gene activation</td>
+      </tr>
+      <tr>
+        <td><strong>Nucleosome positioning</strong></td>
+        <td>Gaps between nucleosomes expose DNA</td>
+        <td>TF and regulatory protein binding</td>
+      </tr>
+    </table>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Nucleus -->
+        <ellipse cx="300" cy="100" rx="270" ry="90" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6"/>
+        <text x="300" y="16" text-anchor="middle" fill="#94a3b8" font-size="11">NUCLEUS</text>
+        
+        <!-- Chromosome territories -->
+        <ellipse cx="140" cy="80" rx="70" ry="50" fill="#7c5cfc12" stroke="#7c5cfc" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="140" y="75" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="600">Chr 1</text>
+        <text x="140" y="88" text-anchor="middle" fill="#a78bfa" font-size="8">territory</text>
+        
+        <ellipse cx="300" cy="90" rx="75" ry="55" fill="#22d3ee12" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="300" y="85" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">Chr 7</text>
+        <text x="300" y="98" text-anchor="middle" fill="#22d3ee" font-size="8">territory</text>
+        
+        <ellipse cx="460" cy="85" rx="65" ry="48" fill="#f472b612" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="460" y="80" text-anchor="middle" fill="#f472b6" font-size="9" font-weight="600">Chr 22</text>
+        <text x="460" y="93" text-anchor="middle" fill="#f472b6" font-size="8">territory</text>
+        
+        <!-- Chromatin loop inside chr7 -->
+        <path d="M270,110 Q260,140 290,145 Q320,148 310,110" fill="none" stroke="#facc15" stroke-width="2"/>
+        <circle cx="270" cy="110" r="4" fill="#facc15"/>
+        <circle cx="310" cy="110" r="4" fill="#facc15"/>
+        <text x="290" y="165" text-anchor="middle" fill="#facc15" font-size="8">chromatin loop</text>
+        <text x="270" y="105" text-anchor="middle" fill="#94a3b8" font-size="6">enhancer</text>
+        <text x="310" y="105" text-anchor="middle" fill="#94a3b8" font-size="6">promoter</text>
+      </svg>
+      <div class="diagram-label">Chromosome territories and chromatin loops within the nucleus (Fig. 3-10)</div>
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick — "TSLN" (Top → Small)</div>
+      <strong>T</strong>erritories → <strong>S</strong>ubchromosomal domains → <strong>L</strong>oops → <strong>N</strong>ucleosome positioning<br>
+      <span style="color:var(--text-dim);">Think: "This Structure Lets Nature" organize genes in 3D</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 5 ═══════════════ -->
+<section class="topic" id="t5">
+  <div class="topic-header">
+    <span class="num">5</span>
+    Allelic Imbalance in Gene Expression
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      Genes present in two copies are <strong>not always expressed equally</strong> from both alleles. Three major patterns:
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg">
+        <!-- Balanced -->
+        <rect x="20" y="20" width="200" height="130" rx="12" fill="#34d39910" stroke="#34d399" stroke-width="1.5"/>
+        <text x="120" y="45" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Balanced Biallelic</text>
+        <rect x="50" y="60" width="60" height="40" rx="6" fill="#34d39930"/><text x="80" y="83" text-anchor="middle" fill="#34d399" font-size="14" font-weight="800">G</text>
+        <text x="125" y="83" fill="#94a3b8" font-size="14">≈</text>
+        <rect x="140" y="60" width="60" height="40" rx="6" fill="#34d39930"/><text x="170" y="83" text-anchor="middle" fill="#34d399" font-size="14" font-weight="800">A</text>
+        <text x="120" y="125" text-anchor="middle" fill="#94a3b8" font-size="9">Equal RNA from both</text>
+        
+        <!-- Allelic imbalance -->
+        <rect x="250" y="20" width="200" height="130" rx="12" fill="#facc1510" stroke="#facc15" stroke-width="1.5"/>
+        <text x="350" y="45" text-anchor="middle" fill="#facc15" font-size="12" font-weight="700">Allelic Imbalance</text>
+        <rect x="280" y="60" width="80" height="40" rx="6" fill="#facc1530"/><text x="320" y="83" text-anchor="middle" fill="#facc15" font-size="16" font-weight="800">G</text>
+        <text x="367" y="83" fill="#94a3b8" font-size="14">></text>
+        <rect x="380" y="65" width="45" height="30" rx="6" fill="#facc1520"/><text x="402" y="83" text-anchor="middle" fill="#facc15" font-size="12">A</text>
+        <text x="350" y="125" text-anchor="middle" fill="#94a3b8" font-size="9">Unequal RNA; one dominates</text>
+        
+        <!-- Monoallelic -->
+        <rect x="480" y="20" width="200" height="130" rx="12" fill="#f472b610" stroke="#f472b6" stroke-width="1.5"/>
+        <text x="580" y="45" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="700">Monoallelic</text>
+        <rect x="530" y="60" width="100" height="40" rx="6" fill="#f472b630"/><text x="580" y="83" text-anchor="middle" fill="#f472b6" font-size="14" font-weight="800">A only</text>
+        <text x="580" y="125" text-anchor="middle" fill="#94a3b8" font-size="9">Only one allele expressed</text>
+      </svg>
+      <div class="diagram-label">Three patterns of allelic expression (Fig. 3-11)</div>
+    </div>
+
+    <div class="key-point">
+      <strong>Prevalence:</strong> 5–20% of autosomal genes show unequal expression; usually &lt;2-fold, but up to 10-fold differences seen.
+    </div>
+    <div class="key-point">
+      <strong>Cause:</strong> Sequence variants alter <strong>TF binding</strong> or <strong>DNA methylation patterns</strong> at the two alleles.
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick</div>
+      Think of it as a <strong>volume knob</strong>: Balanced = both speakers equal, Imbalanced = one speaker louder, Monoallelic = one speaker completely off.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 6 ═══════════════ -->
+<section class="topic" id="t6">
+  <div class="topic-header">
+    <span class="num">6</span>
+    Monoallelic Expression: 4 Mechanisms
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      Four distinct ways a cell can express only one of its two alleles (Table 3-2):
+    </div>
+
+    <table>
+      <tr><th>Type</th><th>Genes</th><th>Basis</th><th>Origin</th></tr>
+      <tr>
+        <td><strong>Somatic rearrangement</strong></td>
+        <td>Immunoglobulins, T-cell receptors</td>
+        <td>DNA cutting &amp; pasting → functional gene on one allele only</td>
+        <td>B- &amp; T-cell lineages</td>
+      </tr>
+      <tr>
+        <td><strong>Random monoallelic silencing</strong></td>
+        <td>Olfactory receptors; up to 10% of genes in some cell types</td>
+        <td>Differential epigenetic packaging at locus</td>
+        <td>Specific cell types</td>
+      </tr>
+      <tr>
+        <td><strong>Genomic imprinting</strong></td>
+        <td>>100 developmental genes</td>
+        <td>Imprinted region epigenetically marked by parent of origin in germline</td>
+        <td>Parental germline</td>
+      </tr>
+      <tr>
+        <td><strong>X chromosome inactivation</strong></td>
+        <td>Most X-linked genes in females</td>
+        <td>Epigenetic silencing of one entire X chromosome</td>
+        <td>Early embryogenesis</td>
+      </tr>
+    </table>
+
+    <div class="diagram">
+      <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+        <text x="350" y="20" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">4 Mechanisms of Monoallelic Expression</text>
+        
+        <!-- Row of 4 boxes -->
+        <rect x="15" y="40" width="155" height="100" rx="10" fill="#22d3ee12" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="92" y="63" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="700">SOMATIC</text>
+        <text x="92" y="76" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="700">REARRANGEMENT</text>
+        <text x="92" y="96" text-anchor="middle" fill="#94a3b8" font-size="8">DNA cutting/pasting</text>
+        <text x="92" y="110" text-anchor="middle" fill="#94a3b8" font-size="8">Ig + TCR genes</text>
+        <text x="92" y="124" text-anchor="middle" fill="#22d3ee" font-size="8">B &amp; T cells only</text>
+        
+        <rect x="185" y="40" width="155" height="100" rx="10" fill="#34d39912" stroke="#34d399" stroke-width="1.5"/>
+        <text x="262" y="63" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">RANDOM</text>
+        <text x="262" y="76" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">SILENCING</text>
+        <text x="262" y="96" text-anchor="middle" fill="#94a3b8" font-size="8">Epigenetic packaging</text>
+        <text x="262" y="110" text-anchor="middle" fill="#94a3b8" font-size="8">Olfactory receptors</text>
+        <text x="262" y="124" text-anchor="middle" fill="#34d399" font-size="8">Up to 10% of genes</text>
+        
+        <rect x="355" y="40" width="155" height="100" rx="10" fill="#a78bfa12" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="432" y="63" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">GENOMIC</text>
+        <text x="432" y="76" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">IMPRINTING</text>
+        <text x="432" y="96" text-anchor="middle" fill="#94a3b8" font-size="8">Parent-of-origin mark</text>
+        <text x="432" y="110" text-anchor="middle" fill="#94a3b8" font-size="8">>100 genes</text>
+        <text x="432" y="124" text-anchor="middle" fill="#a78bfa" font-size="8">Set in germline</text>
+        
+        <rect x="525" y="40" width="160" height="100" rx="10" fill="#f8717112" stroke="#f87171" stroke-width="1.5"/>
+        <text x="605" y="63" text-anchor="middle" fill="#f87171" font-size="10" font-weight="700">X CHROMOSOME</text>
+        <text x="605" y="76" text-anchor="middle" fill="#f87171" font-size="10" font-weight="700">INACTIVATION</text>
+        <text x="605" y="96" text-anchor="middle" fill="#94a3b8" font-size="8">Whole X silenced</text>
+        <text x="605" y="110" text-anchor="middle" fill="#94a3b8" font-size="8">Most X-linked genes ♀</text>
+        <text x="605" y="124" text-anchor="middle" fill="#f87171" font-size="8">Early embryogenesis</text>
+        
+        <!-- Key distinction labels -->
+        <text x="92" y="160" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">DNA-level change</text>
+        <rect x="175" y="150" width="520" height="24" rx="6" fill="#ffffff05" stroke="#ffffff20" stroke-width="1"/>
+        <text x="435" y="166" text-anchor="middle" fill="#facc15" font-size="9" font-weight="600">← All three are EPIGENETIC (no DNA sequence change) →</text>
+        
+        <!-- Highlight -->
+        <text x="92" y="200" text-anchor="middle" fill="#94a3b8" font-size="8">🔪 Rearranges DNA</text>
+        <text x="432" y="200" text-anchor="middle" fill="#94a3b8" font-size="8">👨‍👩‍👧 Non-random (parental)</text>
+        <text x="262" y="200" text-anchor="middle" fill="#94a3b8" font-size="8">🎲 Random per cell</text>
+        <text x="605" y="200" text-anchor="middle" fill="#94a3b8" font-size="8">🎲 Random per cell</text>
+      </svg>
+      <div class="diagram-label">Comparison of four monoallelic expression mechanisms (Table 3-2)</div>
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Mnemonic: "SRIX" (like "S-R-I-X")</div>
+      <strong>S</strong>omatic rearrangement · <strong>R</strong>andom silencing · <strong>I</strong>mprinting · <strong>X</strong> inactivation<br>
+      <span style="color:var(--text-dim);">Only "S" changes DNA. The rest are epigenetic!</span>
+    </div>
+
+    <div class="key-point">
+      <strong>Key distinctions:</strong>
+      <ul>
+        <li>Somatic rearrangement: UNIQUE — only in B &amp; T cells, rearranges actual DNA. Rearranges hundreds of kilobases. Mature Ig/TCR mRNA is exclusively monoallelic.</li>
+        <li>Random monoallelic: broadens diversity of cellular responses (e.g., 1 OR gene per olfactory sensory neuron from among hundreds of family members). Also seen in immune/chemosensory genes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 7 ═══════════════ -->
+<section class="topic" id="t7">
+  <div class="topic-header">
+    <span class="num">7</span>
+    Genomic Imprinting
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      <strong>Imprinting</strong> = Monoallelic expression determined <em>nonrandomly</em> by parental origin. Epigenetic marks established in the germline of one parent.
+    </div>
+
+    <h3>Core Features</h3>
+    <ul>
+      <li>Occurs during <strong>gametogenesis</strong>, before fertilization</li>
+      <li>After fertilization, imprint maintained through hundreds of somatic cell divisions</li>
+      <li>Must be <strong>reversible</strong>: paternally-imprinted allele inherited by a female → must be converted to maternal imprint in her germline for the next generation</li>
+      <li>Controlled by <strong>imprinting control regions (imprinting centers)</strong> — often involve ncRNAs that initiate epigenetic changes spreading outward along the chromosome</li>
+      <li>Confined to a delimited genomic segment (few hundred kb to few Mb) — distinct from random monoallelic expression (individual genes) or X-inactivation (whole chromosome)</li>
+    </ul>
+
+    <div class="diagram">
+      <svg viewBox="0 0 650 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowB" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#94a3b8"/></marker>
+        </defs>
+        <text x="325" y="20" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">Imprinting Life Cycle</text>
+        
+        <!-- Step 1: Gametogenesis -->
+        <rect x="20" y="40" width="150" height="70" rx="10" fill="#7c5cfc15" stroke="#7c5cfc" stroke-width="1.5"/>
+        <text x="95" y="62" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">① GAMETOGENESIS</text>
+        <text x="95" y="78" text-anchor="middle" fill="#94a3b8" font-size="9">Imprint established</text>
+        <text x="95" y="92" text-anchor="middle" fill="#94a3b8" font-size="9">in one parent's germline</text>
+        
+        <line x1="170" y1="75" x2="210" y2="75" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        
+        <!-- Step 2: Fertilization -->
+        <rect x="210" y="40" width="130" height="70" rx="10" fill="#22d3ee15" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="275" y="62" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="700">② FERTILIZATION</text>
+        <text x="275" y="78" text-anchor="middle" fill="#94a3b8" font-size="9">Imprint carried into</text>
+        <text x="275" y="92" text-anchor="middle" fill="#94a3b8" font-size="9">zygote</text>
+        
+        <line x1="340" y1="75" x2="380" y2="75" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        
+        <!-- Step 3: Somatic -->
+        <rect x="380" y="40" width="130" height="70" rx="10" fill="#34d39915" stroke="#34d399" stroke-width="1.5"/>
+        <text x="445" y="62" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">③ SOMATIC</text>
+        <text x="445" y="78" text-anchor="middle" fill="#94a3b8" font-size="9">Maintained through</text>
+        <text x="445" y="92" text-anchor="middle" fill="#94a3b8" font-size="9">cell divisions</text>
+        
+        <line x1="510" y1="75" x2="550" y2="75" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        
+        <!-- Step 4: Reset -->
+        <rect x="550" y="40" width="90" height="70" rx="10" fill="#f472b615" stroke="#f472b6" stroke-width="1.5"/>
+        <text x="595" y="62" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="700">④ RESET</text>
+        <text x="595" y="80" text-anchor="middle" fill="#94a3b8" font-size="9">Erased &amp;</text>
+        <text x="595" y="93" text-anchor="middle" fill="#94a3b8" font-size="9">re-established</text>
+        
+        <!-- Loop back arrow -->
+        <path d="M595,110 L595,150 Q595,170 575,170 L95,170 Q75,170 75,150 L75,110" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5" marker-end="url(#arrowB)"/>
+        <text x="335" y="185" text-anchor="middle" fill="#f472b6" font-size="9">Reversible — must reset in germline for next generation</text>
+      </svg>
+      <div class="diagram-label">The imprinting cycle: set → maintain → reset</div>
+    </div>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Trick</div>
+      <strong>"Imprint = Stamp from parent"</strong> — Like a wax seal on a letter. Mom stamps some genes, Dad stamps others. The seal is removed and re-stamped each generation.<br><br>
+      <strong>vs Random monoallelic:</strong> Imprinting is NOT random — it's always the same parent's allele silenced. Like a rule vs a coin flip.
+    </div>
+
+    <div class="clinical">
+      <span class="clinical-tag">Clinical</span>
+      ~100 imprinted genes on autosomes. Classic disorders:<br>
+      <strong>Prader-Willi syndrome</strong> (Case 38) &amp; <strong>Beckwith-Wiedemann syndrome</strong> (Case 6) — Ch. 6, 7.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOPIC 8 ═══════════════ -->
+<section class="topic" id="t8">
+  <div class="topic-header">
+    <span class="num">8</span>
+    X Chromosome Inactivation
+  </div>
+  <div class="topic-body">
+    <div class="key-point">
+      Most extensive example of random monoallelic expression. Mechanism of <strong>dosage compensation</strong> in females — silences most genes on one X chromosome.
+    </div>
+
+    <h3>Key Steps</h3>
+    <div class="flow">
+      <div class="flow-step" style="border: 1px solid var(--accent8);">Early embryogenesis<br><span style="font-size:0.8em;">(first week)</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border: 1px solid var(--accent6);">Random choice<br><span style="font-size:0.8em;">per cell</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border: 1px solid var(--accent5);">Clonally maintained<br><span style="font-size:0.8em;">all daughter cells</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border: 1px solid var(--accent3);">Female = clonal mosaic</div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg">
+        <text x="330" y="20" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">X Inactivation → Clonal Mosaic</text>
+        
+        <!-- Original cell -->
+        <circle cx="80" cy="80" r="30" fill="#ffffff08" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="65" y="75" fill="#f472b6" font-size="10" font-weight="700">Xm</text>
+        <text x="85" y="90" fill="#22d3ee" font-size="10" font-weight="700">Xp</text>
+        <text x="80" y="125" text-anchor="middle" fill="#94a3b8" font-size="8">Early embryo cell</text>
+        
+        <!-- Arrow splits -->
+        <line x1="110" y1="65" x2="180" y2="45" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        <line x1="110" y1="95" x2="180" y2="115" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        <text x="155" y="80" text-anchor="middle" fill="#facc15" font-size="8" font-weight="600">RANDOM</text>
+        
+        <!-- Cell type A - maternal X active -->
+        <circle cx="220" cy="45" r="25" fill="#f472b620" stroke="#f472b6" stroke-width="1.5"/>
+        <text x="208" y="42" fill="#f472b6" font-size="10" font-weight="700">Xm</text>
+        <text x="225" y="55" fill="#94a3b8" font-size="8" text-decoration="line-through">Xp</text>
+        
+        <!-- Daughter cells A -->
+        <line x1="245" y1="40" x2="300" y2="30" stroke="#f472b6" stroke-width="1" stroke-dasharray="3"/>
+        <line x1="245" y1="50" x2="300" y2="60" stroke="#f472b6" stroke-width="1" stroke-dasharray="3"/>
+        <circle cx="320" cy="30" r="15" fill="#f472b630" stroke="#f472b6" stroke-width="1"/>
+        <circle cx="320" cy="60" r="15" fill="#f472b630" stroke="#f472b6" stroke-width="1"/>
+        <line x1="335" y1="25" x2="380" y2="18" stroke="#f472b6" stroke-width="1" stroke-dasharray="2"/>
+        <line x1="335" y1="35" x2="380" y2="42" stroke="#f472b6" stroke-width="1" stroke-dasharray="2"/>
+        <line x1="335" y1="55" x2="380" y2="50" stroke="#f472b6" stroke-width="1" stroke-dasharray="2"/>
+        <line x1="335" y1="65" x2="380" y2="72" stroke="#f472b6" stroke-width="1" stroke-dasharray="2"/>
+        <circle cx="395" cy="18" r="10" fill="#f472b640"/><circle cx="395" cy="42" r="10" fill="#f472b640"/>
+        <circle cx="395" cy="50" r="10" fill="#f472b640"/><circle cx="395" cy="72" r="10" fill="#f472b640"/>
+        <text x="440" y="48" fill="#f472b6" font-size="9" font-weight="600">Maternal X active</text>
+        <text x="440" y="60" fill="#94a3b8" font-size="7">(pink cells)</text>
+        
+        <!-- Cell type B - paternal X active -->
+        <circle cx="220" cy="115" r="25" fill="#22d3ee20" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="206" y="112" fill="#94a3b8" font-size="8" text-decoration="line-through">Xm</text>
+        <text x="225" y="124" fill="#22d3ee" font-size="10" font-weight="700">Xp</text>
+        
+        <!-- Daughter cells B -->
+        <line x1="245" y1="110" x2="300" y2="100" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3"/>
+        <line x1="245" y1="120" x2="300" y2="130" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3"/>
+        <circle cx="320" cy="100" r="15" fill="#22d3ee30" stroke="#22d3ee" stroke-width="1"/>
+        <circle cx="320" cy="130" r="15" fill="#22d3ee30" stroke="#22d3ee" stroke-width="1"/>
+        <line x1="335" y1="95" x2="380" y2="88" stroke="#22d3ee" stroke-width="1" stroke-dasharray="2"/>
+        <line x1="335" y1="105" x2="380" y2="112" stroke="#22d3ee" stroke-width="1" stroke-dasharray="2"/>
+        <line x1="335" y1="125" x2="380" y2="120" stroke="#22d3ee" stroke-width="1" stroke-dasharray="2"/>
+        <line x1="335" y1="135" x2="380" y2="142" stroke="#22d3ee" stroke-width="1" stroke-dasharray="2"/>
+        <circle cx="395" cy="88" r="10" fill="#22d3ee40"/><circle cx="395" cy="112" r="10" fill="#22d3ee40"/>
+        <circle cx="395" cy="120" r="10" fill="#22d3ee40"/><circle cx="395" cy="142" r="10" fill="#22d3ee40"/>
+        <text x="440" y="116" fill="#22d3ee" font-size="9" font-weight="600">Paternal X active</text>
+        <text x="440" y="128" fill="#94a3b8" font-size="7">(blue cells)</text>
+        
+        <!-- XIST gene section -->
+        <rect x="40" y="160" width="580" height="75" rx="10" fill="#ffffff05" stroke="#ffffff15" stroke-width="1"/>
+        <text x="330" y="180" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">XIST Gene — The Master Switch</text>
+        <text x="330" y="198" text-anchor="middle" fill="#94a3b8" font-size="9">Located in X inactivation center · Produces long ncRNA</text>
+        <text x="330" y="214" text-anchor="middle" fill="#94a3b8" font-size="9">Expressed ONLY from the INACTIVE X · Silenced on the active X</text>
+        <text x="330" y="228" text-anchor="middle" fill="#facc15" font-size="9" font-weight="600">No XIST = No X inactivation!</text>
+      </svg>
+      <div class="diagram-label">X inactivation creates a clonal mosaic in females (Fig. 3-13)</div>
+    </div>
+
+    <h3 style="margin-top:16px;">Epigenetic Features of Inactive X</h3>
+    <div class="flow">
+      <div class="flow-step" style="border:1px solid var(--accent2);">DNA methylation</div>
+      <div class="flow-step" style="border:1px solid var(--accent3);">Histone modifications</div>
+      <div class="flow-step" style="border:1px solid var(--accent4);">macroH2A variant</div>
+    </div>
+
+    <div class="key-point">
+      <strong>Inactive X = Barr body</strong> (heterochromatic mass visible in interphase nuclei).
+    </div>
+
+    <h3 style="margin-top:16px;">Exceptions!</h3>
+    <ul>
+      <li>At least <strong>15% of X-linked genes</strong> show biallelic expression (active on both Xi and Xa)</li>
+      <li><strong>Pseudoautosomal genes</strong> (identical on X &amp; Y) show balanced biallelic expression and do NOT inactivate</li>
+    </ul>
+
+    <div class="mnemonic">
+      <div class="mnemonic-label">🧠 Memory Tricks</div>
+      <strong>"XIST = eXit sign for X"</strong> — XIST RNA coats the X and tells it to shut down (exit)!<br>
+      <strong>"Barr body = Barred from expression"</strong> — The Barr body is the inactive X, barred from being read.<br>
+      <strong>"Calico cats"</strong> — Classic example of X-inactivation mosaic. Orange/black patches = different X active in each clone!
+    </div>
+
+    <div class="clinical">
+      <span class="clinical-tag">Clinical</span>
+      Carrier females for X-linked disease show <strong>variable phenotype</strong> depending on the ratio of Xi vs Xa cells (Ch. 6, 7). Skewed inactivation can cause symptomatic carriers.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FLASHCARDS ═══════════════ -->
+<section class="flashcard-section" id="flashcards">
+  <h2>🃏 Flashcard Deck</h2>
+  <p class="fc-instructions">Click any card to flip it. Score: <span class="score-display" id="scoreDisplay">0/40</span> reviewed</p>
+
+  <h3 style="color:var(--accent1); margin: 16px 0 8px;">Topic 1: Overview</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is epigenetics?</div>
+      <div class="fc-back">Heritable changes in cellular function or gene expression via chromatin-based molecular signals WITHOUT altering the DNA sequence. Transmitted cell-to-cell or across generations.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Name the 3 major epigenetic mechanisms</div>
+      <div class="fc-back">1) DNA methylation (repression)<br>2) Histone modifications (activation or repression)<br>3) Histone variants (mark specific regions)</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Two key properties of epigenetic changes?</div>
+      <div class="fc-back">1) Dynamic &amp; transient (rapid response)<br>2) Long-lasting (transmitted through cell divisions or generations)</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is epigenomics?</div>
+      <div class="fc-back">Genome-wide study of epigenetic patterns: methylome, histone landscapes, nucleosome positioning across cell types.</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent2); margin: 16px 0 8px;">Topic 2: DNA Methylation</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Where does DNA methylation occur?</div>
+      <div class="fc-back">Cytosine C5 (carbon 5 of the pyrimidine ring) → 5-methylcytosine (5-mC). Almost exclusively at CpG dinucleotides.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is the effect of DNA methylation?</div>
+      <div class="fc-back">Gene REPRESSION: methyl-CpG binding proteins → recruit chromatin-modifying enzymes → silence transcription. "Methylation = Mute"</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">5-mC vs 5-hmC: what's the difference?</div>
+      <div class="fc-back">5-mC: stable mark, ~5% of all cytosines in adults, inherited through division.<br>5-hmC: variable, 0.1-1% of cytosines, highest in regulatory regions. Likely demethylation intermediate.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">When does extensive demethylation occur?</div>
+      <div class="fc-back">During germ cell development &amp; early embryogenesis — restores totipotency/pluripotency. 5-mC → 5-hmC → unmethylated C.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">DNA methylation changes in cancer?</div>
+      <div class="fc-back">Hypomethylation of large genomic segments OR regional hypermethylation at CpG islands. Both common patterns.</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent3); margin: 16px 0 8px;">Topic 3: Histone Modifications &amp; Variants</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Where do histone modifications occur?</div>
+      <div class="fc-back">On N-terminal "tails" of core histones H2A, H2B, H3, H4 extending from the nucleosome core.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">H3K9me — activating or repressive?</div>
+      <div class="fc-back">REPRESSIVE — marks silent chromatin.<br>🧠 "K-9 police dog guards (silences) the gene"</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">H3K27ac — activating or repressive?</div>
+      <div class="fc-back">ACTIVATING — marks open regulatory regions.<br>🧠 "Acetylation = Activation" (both start with A)</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is CENP-A?</div>
+      <div class="fc-back">H3-related histone VARIANT found only at centromeres. Marks kinetochore location.<br>🧠 "CENP-A = CENter Piece"</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is H2A.X?</div>
+      <div class="fc-back">Histone variant that marks sites of DNA double-strand breaks requiring repair.<br>🧠 "X marks the (damage) spot"</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">ENCODE Project finding about histone modifications?</div>
+      <div class="fc-back">12 common modifications across ~50 cell types → putative function for >50% of the genome (far more than ~2% that codes for protein).</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent4); margin: 16px 0 8px;">Topic 4: 3D Genome</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Name the 4 levels of chromatin organization (big → small)</div>
+      <div class="fc-back">1) Chromosome territories<br>2) Subchromosomal domains<br>3) Chromatin loops<br>4) Nucleosome positioning<br>🧠 "TSLN — This Structure Lets Nature"</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What do chromatin loops accomplish?</div>
+      <div class="fc-back">Bring enhancers/locus-control regions physically close to promoters → enable long-range gene activation.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Why is nucleosome positioning important?</div>
+      <div class="fc-back">Gaps between nucleosomes expose DNA → allow TF and regulatory protein binding.</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent5); margin: 16px 0 8px;">Topic 5: Allelic Imbalance</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What are the 3 patterns of allelic expression?</div>
+      <div class="fc-back">1) Balanced biallelic (G ≈ A)<br>2) Allelic imbalance (G > A)<br>3) Monoallelic (A only)</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What % of autosomal genes show unequal expression?</div>
+      <div class="fc-back">5–20% show unequal expression; usually &lt;2-fold difference, but up to 10-fold possible.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What causes allelic imbalance?</div>
+      <div class="fc-back">Sequence variants that alter TF binding or DNA methylation patterns at the two alleles.</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent6); margin: 16px 0 8px;">Topic 6: Monoallelic Expression</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Name the 4 mechanisms of monoallelic expression</div>
+      <div class="fc-back">SRIX:<br>1) Somatic rearrangement (DNA-level)<br>2) Random monoallelic silencing<br>3) Imprinting<br>4) X inactivation<br>(Only #1 changes DNA; rest are epigenetic)</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Which monoallelic mechanism actually changes DNA?</div>
+      <div class="fc-back">ONLY somatic rearrangement (Ig &amp; TCR genes in B &amp; T cells). The other three are purely epigenetic.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Random monoallelic silencing — classic example?</div>
+      <div class="fc-back">Olfactory receptors — one OR gene expressed per olfactory sensory neuron from among hundreds of family members. Also seen in immune/chemosensory genes. Up to 10% of genes in some cell types.</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent7); margin: 16px 0 8px;">Topic 7: Genomic Imprinting</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is genomic imprinting?</div>
+      <div class="fc-back">Monoallelic expression determined NONRANDOMLY by parental origin. Epigenetic marks set in the germline of one parent.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">When are imprints established?</div>
+      <div class="fc-back">During GAMETOGENESIS (before fertilization). Maintained through somatic cell divisions. Must be REVERSIBLE each generation.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What controls imprinting at a locus?</div>
+      <div class="fc-back">Imprinting control regions (imprinting centers) — often involve ncRNAs that initiate epigenetic changes spreading outward along the chromosome.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Name 2 clinical imprinting disorders</div>
+      <div class="fc-back">1) Prader-Willi syndrome (Case 38)<br>2) Beckwith-Wiedemann syndrome (Case 6)<br>~100 imprinted genes on autosomes.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">How does imprinting differ from random monoallelic silencing?</div>
+      <div class="fc-back">Imprinting: ALWAYS same parent's allele silenced (nonrandom, set in germline).<br>Random: coin flip per cell, determined somatically.</div>
+    </div></div>
+  </div>
+
+  <h3 style="color:var(--accent8); margin: 16px 0 8px;">Topic 8: X Inactivation</h3>
+  <div class="fc-grid">
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is X inactivation and its purpose?</div>
+      <div class="fc-back">Silencing of most genes on one X chromosome in females for DOSAGE COMPENSATION. Most extensive example of random monoallelic expression.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">When does X inactivation occur?</div>
+      <div class="fc-back">Early embryogenesis (first week). Random choice per cell, then clonally maintained → females = clonal mosaic.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is XIST?</div>
+      <div class="fc-back">Long ncRNA in the X inactivation center. Expressed ONLY from the INACTIVE X allele; silenced on active X. No XIST = no X inactivation.</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What is a Barr body?</div>
+      <div class="fc-back">The inactive X chromosome visible as a heterochromatic mass in interphase nuclei.<br>🧠 "Barr = Barred from expression"</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">Epigenetic features of inactive X? (3 things)</div>
+      <div class="fc-back">1) DNA methylation<br>2) Histone modifications<br>3) Histone variant macroH2A</div>
+    </div></div>
+    <div class="fc" onclick="flipCard(this)"><div class="fc-inner">
+      <div class="fc-front">What % of X-linked genes escape inactivation?</div>
+      <div class="fc-back">At least 15% show biallelic expression. Also, pseudoautosomal genes (identical on X &amp; Y) do NOT inactivate.</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ QUICK REFERENCE ═══════════════ -->
+<section class="quick-ref" id="quickref">
+  <h3>⚡ Quick Reference — Key Comparisons for Exam</h3>
+  <table>
+    <tr><th>Concept</th><th>Key Detail</th><th>Memory Cue</th></tr>
+    <tr><td>DNA methylation</td><td>CpG → 5-mC → silence</td><td>Methylation = Mute (both M)</td></tr>
+    <tr><td>H3K9me</td><td>Repressive</td><td>K-9 dog guards the gene</td></tr>
+    <tr><td>H3K27ac</td><td>Activating</td><td>Acetylation = Activation (both A)</td></tr>
+    <tr><td>CENP-A</td><td>Centromere variant</td><td>CENter Piece</td></tr>
+    <tr><td>H2A.X</td><td>DNA damage marker</td><td>X marks the spot</td></tr>
+    <tr><td>XIST</td><td>ncRNA from inactive X</td><td>eXIt Sign for X</td></tr>
+    <tr><td>Barr body</td><td>Inactive X in nuclei</td><td>Barred from expression</td></tr>
+    <tr><td>Imprinting</td><td>Parent-of-origin, nonrandom</td><td>Wax seal from parent</td></tr>
+    <tr><td>4 monoallelic</td><td>S-R-I-X</td><td>Only S changes DNA</td></tr>
+    <tr><td>3D genome</td><td>T-S-L-N (big→small)</td><td>This Structure Lets Nature</td></tr>
+  </table>
+</section>
+
+<div class="pad-bottom"></div>
+
+<!-- Timer bar -->
+<div class="timer-bar">
+  <button id="startBtn" onclick="toggleTimer()">▶ Start Timer</button>
+  <span id="timerDisplay">00:00</span>
+  <button id="resetBtn" onclick="resetTimer()">↺ Reset</button>
+  <span style="color:var(--text-dim); font-size:0.85em;">Cards flipped: <span class="score-display" id="scoreBottom">0</span>/40</span>
+</div>
+
+<script>
+  // Flashcard flip
+  let flipped = 0;
+  function flipCard(el) {
+    if (!el.classList.contains('flipped')) {
+      flipped++;
+      document.getElementById('scoreDisplay').textContent = flipped + '/40';
+      document.getElementById('scoreBottom').textContent = flipped;
+    }
+    el.classList.toggle('flipped');
+  }
+
+  // Study timer
+  let seconds = 0, timerInterval = null, running = false;
+  function toggleTimer() {
+    if (running) {
+      clearInterval(timerInterval);
+      document.getElementById('startBtn').textContent = '▶ Resume';
+    } else {
+      timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = m + ':' + s;
+      }, 1000);
+      document.getElementById('startBtn').textContent = '⏸ Pause';
+    }
+    running = !running;
+  }
+  function resetTimer() {
+    clearInterval(timerInterval);
+    seconds = 0;
+    running = false;
+    document.getElementById('timerDisplay').textContent = '00:00';
+    document.getElementById('startBtn').textContent = '▶ Start Timer';
+  }
+</script>
+
+</body>
+</html>
